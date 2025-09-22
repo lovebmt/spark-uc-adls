@@ -4,11 +4,12 @@ import os
 from pyspark.sql import SparkSession
 
 print("🔧 Creating Spark session with UC credential vending...")
+print("📦 Using pre-downloaded JARs (no download needed)...")
 
-# Tạo Spark session với UC credential vending
+# Tạo Spark session với UC credential vending sử dụng local JARs
 spark = SparkSession.builder \
     .appName("UC-CredentialVending-Test") \
-    .config("spark.jars.packages", "io.delta:delta-spark_2.12:3.2.1,io.unitycatalog:unitycatalog-spark_2.12:0.2.0") \
+    .config("spark.jars", "/opt/spark/jars/*.jar") \
     .config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension") \
     .config("spark.sql.catalog.spark_catalog", "org.apache.spark.sql.delta.catalog.DeltaCatalog") \
     .config("spark.sql.catalog.dev", "io.unitycatalog.spark.UCSingleCatalog") \
