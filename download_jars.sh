@@ -2,13 +2,11 @@
 set -e
 
 # Config versions
-SPARK_VERSION=3.5.1
+SPARK_VERSION=3.5.6
 HADOOP_VERSION=3
 JARS_DIR="./jars"
-SPARK_HOME_LOCAL="./spark"
 
 mkdir -p "$JARS_DIR"
-mkdir -p "$SPARK_HOME_LOCAL"
 
 # Function to get expected file size from Maven repository
 get_expected_size() {
@@ -115,23 +113,6 @@ check_and_download() {
     fi
 }
 
-echo "➡️ Downloading Spark ${SPARK_VERSION} with Hadoop ${HADOOP_VERSION}..."
-
-# Spark tarball (skip if already exists)
-if [ ! -f "spark-${SPARK_VERSION}-bin-hadoop${HADOOP_VERSION}.tgz" ]; then
-    echo "📥 Downloading Spark tarball..."
-    wget -c "https://archive.apache.org/dist/spark/spark-${SPARK_VERSION}/spark-${SPARK_VERSION}-bin-hadoop${HADOOP_VERSION}.tgz"
-else
-    echo "✅ Spark tarball already exists - skipping"
-fi
-
-if [ ! -d "$SPARK_HOME_LOCAL" ]; then
-    echo "📂 Extracting Spark..."
-    tar -xzf "spark-${SPARK_VERSION}-bin-hadoop${HADOOP_VERSION}.tgz"
-    mv "spark-${SPARK_VERSION}-bin-hadoop${HADOOP_VERSION}" "$SPARK_HOME_LOCAL"
-else
-    echo "✅ Spark directory already exists - skipping extraction"
-fi
 
 echo "➡️ Downloading required jars into $JARS_DIR ..."
 
