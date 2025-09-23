@@ -15,12 +15,16 @@ fi
 echo "✅ DATABRICKS_PAT configured for UC credential vending"
 echo "📦 Using pre-downloaded JARs (no download needed)..."
 
-# Start PySpark interactively with UC credential vending
+# Start PySpark standalone with UC credential vending
 # UC will automatically vend Azure credentials - no manual Azure auth needed
-docker exec -it spark-uc /opt/spark/bin/pyspark \
+docker run -it --rm \
   --name "pyspark-uc-credential-vending" \
+  -v "$(pwd)/jars:/opt/spark/extra-jars" \
+  -e DATABRICKS_PAT="${DATABRICKS_PAT}" \
+  spark-uc:latest \
+  /opt/spark/bin/pyspark \
   --master "local[*]" \
-  --jars "/opt/spark/jars/*.jar" \
+  --jars "/opt/spark/extra-jars/*.jar" \
   --conf "spark.sql.extensions=io.delta.sql.DeltaSparkSessionExtension" \
   --conf "spark.sql.catalog.spark_catalog=org.apache.spark.sql.delta.catalog.DeltaCatalog" \
   --conf "spark.sql.catalog.dev=io.unitycatalog.spark.UCSingleCatalog" \
