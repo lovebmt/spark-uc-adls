@@ -30,7 +30,7 @@ docker run -it --rm \
   --conf "spark.sql.extensions=io.delta.sql.DeltaSparkSessionExtension" \
   --conf "spark.sql.catalog.spark_catalog=org.apache.spark.sql.delta.catalog.DeltaCatalog" \
   --conf "spark.sql.catalog.dev=io.unitycatalog.spark.UCSingleCatalog" \
-  --conf "spark.sql.catalog.dev.uri=https://adb-3891337712071606.6.azuredatabricks.net/api/2.1/unity-catalog" \
+  --conf "spark.sql.catalog.dev.uri=https://${DATABRICKS_URI}/api/2.1/unity-catalog" \
   --conf "spark.sql.catalog.dev.token=${DATABRICKS_PAT}" \
   --conf "spark.sql.defaultCatalog=dev" \
   --conf "spark.databricks.delta.retentionDurationCheck.enabled=false" \
